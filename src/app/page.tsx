@@ -60,6 +60,9 @@ export default function HomePage() {
 
   const form = useForm<PredictionFormValues>({
     resolver: zodResolver(predictionFormSchema),
+    defaultValues: {
+      Duration_in_hours: Constants.DURATION_IN_HOURS_OPTIONS[0]
+    }
   });
 
   async function onSubmit(data: PredictionFormValues) {
@@ -130,9 +133,9 @@ export default function HomePage() {
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {Object.keys(predictionFormSchema.shape).map((key) => {
-                    const fieldName = key as keyof PredictionFormValues;
-                    const optionsMap: { [key: string]: any[] } = {
+                  {(Object.keys(predictionFormSchema.shape) as Array<keyof PredictionFormValues>).map((key) => {
+                    const fieldName = key;
+                    const optionsMap: { [key: string]: readonly any[] } = {
                         Date_of_journey: Constants.DATE_OF_JOURNEY_OPTIONS,
                         Journey_day: Constants.JOURNEY_DAY_OPTIONS,
                         Airline: Constants.AIRLINE_OPTIONS,
